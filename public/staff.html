@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ulõ front desk</title><meta name="robots" content="noindex,nofollow">
+<style>
+:root{--bg:#f8f5ef;--card:#fffdf9;--text:#1c1a18;--soft:#6b6158;--border:#e5dfd8;--gold:#d4a373;--bad:#b3261e;--ok:#2e7d4f}
+@media(prefers-color-scheme:dark){:root{--bg:#171513;--card:#201d1a;--text:#f0ede8;--soft:#a79d92;--border:#34302b;--bad:#ff8a80;--ok:#7bd69b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif;padding:max(16px,env(safe-area-inset-top)) 16px 60px}
+main{max-width:860px;margin:0 auto}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}h1{font:400 1.6rem Georgia,serif;margin:8px 0}
+button,input,select{font:inherit;color:inherit}button{min-height:44px;padding:0 16px;border:1px solid var(--border);background:var(--card);border-radius:8px;cursor:pointer}
+button.pri{background:var(--gold);border-color:var(--gold);color:#1c1a18}button.bad{color:var(--bad)}button:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=password],select{min-height:44px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--card);width:100%}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:12px 0;padding-bottom:4px}.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1c1a18}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin:12px 0}.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.ref{font-weight:600}.soft{color:var(--soft);font-size:13px}.pill{font-size:12px;border:1px solid var(--border);border-radius:20px;padding:2px 10px}
+.warn{border:1px solid var(--bad);color:var(--bad);border-radius:8px;padding:10px;margin:10px 0;font-size:14px}.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:10px;border:1px solid var(--border);border-radius:8px;margin-top:10px}label.chk input{width:22px;height:22px;margin-top:2px;flex:none}
+#login{max-width:340px;margin:12vh auto;display:grid;gap:12px}.err{color:var(--bad);min-height:1.4em}
+</style></head><body><main>
+<section id="login" hidden><h1>Front desk</h1><input id="pw" type="password" placeholder="Staff password" autocomplete="current-password"><input id="nm" type="text" placeholder="Your name" autocomplete="name"><button class="pri" id="go">Sign in</button><p class="err" id="lerr" role="alert"></p></section>
+<section id="app" hidden><header><h1>Booking requests</h1><div class="row"><button id="refresh">Refresh</button><button id="out">Sign out</button></div></header>
+<p class="soft">Approve only after you have blocked the nights in Veurion. The payment link is created at the moment you approve.</p>
+<div class="tabs" id="tabs" role="group" aria-label="Filter"></div><div id="list" aria-live="polite"></div></section>
+<script>
+(function(){
+ var $=function(i){return document.getElementById(i)},cur='requested',TABS=[['requested','New'],['approved','Awaiting payment'],['needs_review','Check payment'],['paid','Paid'],['refund_due','Refunds due'],['refunded','Refunded'],['cancelled','Cancelled'],['declined','Declined'],['expired','Expired']];
+ function el(t,p,kids){var e=document.createElement(t);for(var k in(p||{})){if(k==='text')e.textContent=p[k];else if(k==='class')e.className=p[k];else e[k]=p[k]}(kids||[]).forEach(function(c){if(c)e.appendChild(c)});return e}
+ function naira(k){return '₦'+Math.round(k/100).toLocaleString('en-NG')}
+ function api(method,body,qs){return fetch('/api/staff-bookings'+(qs||''),{method:method,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined}).then(function(r){return r.json().catch(function(){return{}}).then(function(j){return{ok:r.ok,status:r.status,j:j}})})}
+ function showLogin(){$('login').hidden=false;$('app').hidden=true}
+ $('go').onclick=function(){$('lerr').textContent='';fetch('/api/staff-login',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('pw').value,name:$('nm').value})}).then(function(r){if(!r.ok)throw 0;$('pw').value='';start()}).catch(function(){$('lerr').textContent='Wrong password or too many tries.'})};
+ $('out').onclick=function(){fetch('/api/staff-login',{method:'DELETE',credentials:'same-origin'}).then(showLogin)};
+ $('refresh').onclick=function(){load()};
+ function tabs(){$('tabs').textContent='';TABS.forEach(function(t){var b=el('button',{text:t[1],type:'button'});b.setAttribute('aria-pressed',t[0]===cur);b.onclick=function(){cur=t[0];tabs();load()};$('tabs').appendChild(b)})}
+ function act(b,payload,btn){btn.disabled=true;payload.ref=b.ref;api('POST',payload).then(function(r){if(!r.ok){alert(r.j.error||'Something went wrong');btn.disabled=false;return}
+  if(payload.action==='decline'&&r.j.releaseVeurion)alert('Remember: remove the block for '+b.ref+' in Veurion now.');
+  if(payload.action==='cancel')alert('Cancelled. NOW cancel this booking by hand in Veurion'+(r.j.veurion_booking_id?' (Veurion booking '+r.j.veurion_booking_id+')':'')+' so the room is released.'+(r.j.refund_kobo>0?' A refund of '+naira(r.j.refund_kobo)+' is waiting in the Refunds due tab.':''));
+  if(payload.action==='refund'||payload.action==='mark_refunded')alert('Refund recorded. The guest has been told.');load()})}
+ function card(b){
+  var nm=(b.rooms&&b.rooms.name)||b.room_id,c=el('div',{class:'card'});
+  c.appendChild(el('div',{class:'top'},[el('div',{},[el('span',{class:'ref',text:b.ref+'  '}),el('span',{class:'pill',text:b.status})]),el('div',{class:'ref',text:naira(b.amount_kobo)})]));
+  c.appendChild(el('p',{text:nm+' · '+b.checkin+' to '+b.checkout+' · '+b.nights+' night'+(b.nights>1?'s':'')+' · '+b.guests+' guest'+(b.guests>1?'s':'')}));
+  c.appendChild(el('p',{class:'soft',text:b.guest_name+' · '+b.guest_phone+' · '+b.guest_email}));
+  if(b.notes)c.appendChild(el('p',{class:'soft',text:'Request: '+b.notes}));
+  var wa=(b.guest_phone||'').replace(/\D/g,'');if(/^0\d{10}$/.test(wa))wa='234'+wa.slice(1);
+  if(b.status==='requested'){
+   var chk=el('input',{type:'checkbox'}),hold=el('select',{},[['30','30 min'],['60','1 hour'],['120','2 hours'],['240','4 hours']].map(function(o){var x=el('option',{value:o[0],text:'Pay within '+o[1]});if(o[0]==='120')x.selected=true;return x}));
+   var ap=el('button',{class:'pri',type:'button',text:'Approve and send pay link',disabled:true});chk.onchange=function(){ap.disabled=!chk.checked};
+   ap.onclick=function(){act(b,{action:'approve',veurionBlocked:true,holdMinutes:+hold.value},ap)};
+   var reason=el('input',{type:'text',placeholder:'Reason to decline (sent to guest context)'}),dc=el('button',{class:'bad',type:'button',text:'Decline'});
+   dc.onclick=function(){if(!reason.value.trim()){alert('Add a short reason');return}act(b,{action:'decline',reason:reason.value},dc)};
+   c.appendChild(el('label',{class:'chk'},[chk,el('span',{text:'I have blocked these nights in Veurion (so Booking.com and Airbnb cannot sell them).'})]));
+   c.appendChild(el('div',{class:'row'},[hold,ap]));c.appendChild(el('div',{class:'row'},[reason,dc]));
+  }
+  if(b.status==='approved'){
+   c.appendChild(el('p',{class:'soft',text:'Pay by '+new Date(b.pay_expires_at).toLocaleString('en-NG',{timeZone:'Africa/Lagos',weekday:'short',hour:'2-digit',minute:'2-digit',hour12:false})+(b.pay_url?'':'  (no link yet: press Approve again from New, or contact admin)')}));
+   if(b.pay_url){var cp=el('button',{type:'button',text:'Copy pay link'});cp.onclick=function(){navigator.clipboard.writeText(b.pay_url).then(function(){cp.textContent='Copied'})};
+    var row=[cp];if(/^\d{11,15}$/.test(wa))row.push(el('a',{href:'https://wa.me/'+wa+'?text='+encodeURIComponent('Hello '+b.guest_name.split(' ')[0]+', your room at Ulõ is held. Pay '+naira(b.amount_kobo)+' here to confirm: '+b.pay_url),target:'_blank',rel:'noopener',text:'Send on WhatsApp'}));c.appendChild(el('div',{class:'row'},row))}
+   var d2=el('button',{class:'bad',type:'button',text:'Cancel and release'});d2.onclick=function(){var r=prompt('Reason?');if(r)act(b,{action:'decline',reason:r},d2)};c.appendChild(el('div',{class:'row'},[d2]));
+  }
+  if(b.status==='needs_review'){
+   c.appendChild(el('div',{class:'warn',text:'Money was taken but needs a decision: '+(b.review_reason||'')+'. Check Paystack and Veurion first.'}));
+   var h1=el('button',{class:'pri',type:'button',text:'Honour booking'}),h2=el('button',{class:'bad',type:'button',text:'Refund guest'});
+   h1.onclick=function(){if(confirm('Keep this booking? Make sure the nights are blocked in Veurion.'))act(b,{action:'resolve',outcome:'honour'},h1)};
+   h2.onclick=function(){if(confirm('Mark as refund due? Then refund it in the Paystack dashboard.'))act(b,{action:'resolve',outcome:'refund'},h2)};c.appendChild(el('div',{class:'row'},[h1,h2]));
+  }
+  if(b.status==='paid'){
+   var cx=el('button',{class:'bad',type:'button',text:'Cancel booking'});
+   cx.onclick=function(){cx.disabled=true;api('POST',{action:'cancel_preview',ref:b.ref}).then(function(p){cx.disabled=false;if(!p.ok){alert(p.j.error||'Could not check the policy');return}
+    var reason=prompt('Reason for cancelling (kept on record):');if(!reason)return;
+    var suggest=Math.round(p.j.refund_kobo/100),amt=prompt('Refund amount in naira.\nThe policy says '+p.j.percent+'% ('+naira(p.j.refund_kobo)+') with '+p.j.days+' day(s) to check-in. Paid: '+naira(p.j.paid_kobo)+'.\nChange it to override, or 0 for no refund:',suggest);
+    if(amt===null)return;if(!confirm('Cancel '+b.ref+' with a refund of ₦'+Number(amt).toLocaleString('en-NG')+'? You must then cancel it in Veurion by hand.'))return;
+    act(b,{action:'cancel',reason:reason,refundNaira:amt},cx)})};
+   c.appendChild(el('div',{class:'row'},[cx]));
+   if(b.veurion_booking_id)c.appendChild(el('p',{class:'soft',text:'Veurion booking '+b.veurion_booking_id}));
+  }
+  if(b.status==='refund_due'){
+   var due=b.refund_kobo||b.paid_amount_kobo||b.amount_kobo;
+   c.appendChild(el('div',{class:'warn',text:'Refund due: '+naira(due)+(b.cancel_reason?'. Reason: '+b.cancel_reason:'')+(b.veurion_booking_id?'. Also cancel Veurion booking '+b.veurion_booking_id+' if you have not.':'')}));
+   var rf=el('button',{class:'pri',type:'button',text:'Refund '+naira(due)+' through Paystack'}),mk=el('button',{type:'button',text:'Mark refunded (done in Paystack)'});
+   rf.onclick=function(){if(confirm('Send '+naira(due)+' back to the guest through Paystack now? This cannot be undone.'))act(b,{action:'refund'},rf)};
+   mk.onclick=function(){if(confirm('Only press this if the refund is already visible in Paystack. The guest will be told it was sent.'))act(b,{action:'mark_refunded'},mk)};
+   c.appendChild(el('div',{class:'row'},[rf,mk]));
+  }
+  if(b.status==='refunded')c.appendChild(el('p',{class:'soft',text:'Refunded '+naira(b.refund_kobo||0)+(b.refunded_at?' on '+b.refunded_at.slice(0,10):'')}));
+  if(b.status==='cancelled')c.appendChild(el('p',{class:'soft',text:'Cancelled, no refund. '+(b.cancel_reason||'')+(b.veurion_booking_id?' Veurion booking '+b.veurion_booking_id:'')}));
+  if(b.status==='declined'&&b.decline_reason)c.appendChild(el('p',{class:'soft',text:'Declined: '+b.decline_reason}));
+  return c}
+ function load(){api('GET',null,'?status='+cur).then(function(r){if(r.status===401){showLogin();return}$('list').textContent='';
+  if(!r.j.bookings||!r.j.bookings.length){$('list').appendChild(el('p',{class:'soft',text:'Nothing here.'}));return}r.j.bookings.forEach(function(b){$('list').appendChild(card(b))})})}
+ function start(){$('login').hidden=true;$('app').hidden=false;tabs();load()}
+ api('GET',null,'?status=requested').then(function(r){if(r.status===401)showLogin();else start()});
+})();
+</script></main></body></html>
