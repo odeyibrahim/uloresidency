@@ -12,3 +12,9 @@ body.book .sheet{position:static;visibility:visible;opacity:1;padding:calc(var(-
 body.book .panel{position:static;transform:none;max-height:none;width:min(960px,100%);margin:auto}
 body.book{display:flex;flex-direction:column}body.book .sheet{order:1}body.book .foot{order:2}
 .foot a.btn{display:inline-flex;color:var(--ink);padding:0 24px}
+main.doc h1{font:500 clamp(2.4rem,7vw,4.2rem)/1 var(--sans);letter-spacing:-.03em;margin:8px 0 14px}
+main.doc h2{font:400 clamp(1.8rem,4vw,2.6rem)/1 var(--disp);text-transform:uppercase;letter-spacing:-.005em;margin:44px 0 14px}
+main.doc .crumb{font:400 12px var(--mono);letter-spacing:.06em;text-transform:uppercase}
+main.doc .cards small{font:400 12px var(--mono);letter-spacing:.04em}
+main.doc .cards a,main.doc .card,main.doc .hero,main.doc .grid img{border-radius:var(--r)}
+main.doc .tags li{border-radius:999px}
