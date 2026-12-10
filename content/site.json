@@ -7,8 +7,8 @@
   "phoneText": "+234 911 910 9461",
   "whatsapp": "2349119109461",
   "instagram": "https://instagram.com/uloresidency",
-  "logo": "https://uloresidency.netlify.app/ulo_logo.webp",
-  "ogImage": "https://uloresidency.netlify.app/images/ulo-people_7.jpg",
+  "logo": "https://uloishome.netlify.app/ulo_logo.webp",
+  "ogImage": "https://uloishome.netlify.app/images/ulo-people_7.jpg",
   "street": "39A Dr. Ladi Alakija Street",
   "locality": "Lekki Phase 1",
   "region": "Lagos",
@@ -35,7 +35,7 @@
    "Daily disinfection",
    "Swimming pool"
   ],
-  "heroImage": "https://uloresidency.netlify.app/images/ulo-people_7.jpg",
+  "heroImage": "https://uloishome.netlify.app/images/ulo-people_7.jpg",
   "storyHeading": "A tranquil escape for the discerning traveller",
   "roomsHeading": "Six ways to stay",
   "footerBlurb": "An intimate boutique hotel in Lekki Phase 1, Lagos.",
@@ -71,7 +71,7 @@
    "price": 95000,
    "units": 4,
    "max": 2,
-   "hero": "https://uloresidency.netlify.app/images/ulo-people_7.jpg",
+   "hero": "https://uloishome.netlify.app/images/ulo-people_7.jpg",
    "desc": "A warm, well-proportioned room centred on a queen bed with premium linens. A dedicated workspace and smart TV suit business or leisure, while soundproof windows keep the city's rhythm at a pleasant distance.",
    "tags": [
     "queen bed",
@@ -91,9 +91,9 @@
     "comfort_zone"
    ],
    "gallery": [
-    "https://uloresidency.netlify.app/images/King-bed.jpg",
-    "https://uloresidency.netlify.app/images/King-bed2.jpg",
-    "https://uloresidency.netlify.app/images/Bathroom.JPG"
+    "https://uloishome.netlify.app/images/King-bed.jpg",
+    "https://uloishome.netlify.app/images/King-bed2.jpg",
+    "https://uloishome.netlify.app/images/Bathroom.JPG"
    ],
    "slug": "comfort-zone",
    "from": false
@@ -105,7 +105,7 @@
    "price": 150000,
    "units": 2,
    "max": 2,
-   "hero": "https://uloresidency.netlify.app/images/ulo-accents_2.jpg",
+   "hero": "https://uloishome.netlify.app/images/ulo-accents_2.jpg",
    "desc": "An elevated stay with a king bed, deep soaking tub and separate rain shower. Soft bathrobes, a stocked minibar and terrace views turn an ordinary evening into a ritual.",
    "tags": [
     "king bed",
@@ -126,9 +126,9 @@
     "super_comfort"
    ],
    "gallery": [
-    "https://uloresidency.netlify.app/images/Super-comfort-zone.jpg",
-    "https://uloresidency.netlify.app/images/King-bed.jpg",
-    "https://uloresidency.netlify.app/images/Bathroom2.JPG"
+    "https://uloishome.netlify.app/images/Super-comfort-zone.jpg",
+    "https://uloishome.netlify.app/images/King-bed.jpg",
+    "https://uloishome.netlify.app/images/Bathroom2.JPG"
    ],
    "slug": "super-comfort-zone",
    "from": false
@@ -140,7 +140,7 @@
    "price": 170000,
    "units": 1,
    "max": 3,
-   "hero": "https://uloresidency.netlify.app/images/ulo-accents_3.jpg",
+   "hero": "https://uloishome.netlify.app/images/ulo-accents_3.jpg",
    "desc": "Clean-lined and modern, this open-plan studio pairs a queen bed with a fully equipped kitchenette. Made for the independent traveller who wants to settle in, not just sleep.",
    "tags": [
     "queen bed",
@@ -159,9 +159,9 @@
     "sanctuary"
    ],
    "gallery": [
-    "https://uloresidency.netlify.app/images/ulo-accents_2.jpg",
-    "https://uloresidency.netlify.app/images/ulo-accents_3.jpg",
-    "https://uloresidency.netlify.app/images/King-bed.jpg"
+    "https://uloishome.netlify.app/images/ulo-accents_2.jpg",
+    "https://uloishome.netlify.app/images/ulo-accents_3.jpg",
+    "https://uloishome.netlify.app/images/King-bed.jpg"
    ],
    "slug": "sanctuary",
    "from": false
@@ -173,7 +173,7 @@
    "price": 230000,
    "units": 2,
    "max": 3,
-   "hero": "https://uloresidency.netlify.app/images/ulo-people_5.jpg",
+   "hero": "https://uloishome.netlify.app/images/ulo-people_5.jpg",
    "desc": "A proper apartment with a king bedroom, separate living area and full kitchen. Choose a private balcony or a tucked-away hideaway. Washer, dryer and dining space make it ideal for week-long stays.",
    "tags": [
     "king bed",
@@ -193,9 +193,9 @@
     "one_bedroom"
    ],
    "gallery": [
-    "https://uloresidency.netlify.app/images/1bed-balcony.jpg",
-    "https://uloresidency.netlify.app/images/1bed-hideout.jpg",
-    "https://uloresidency.netlify.app/images/Bathroom.JPG"
+    "https://uloishome.netlify.app/images/1bed-balcony.jpg",
+    "https://uloishome.netlify.app/images/1bed-hideout.jpg",
+    "https://uloishome.netlify.app/images/Bathroom.JPG"
    ],
    "slug": "one-bedroom-apartment",
    "from": true
@@ -207,7 +207,7 @@
    "price": 245000,
    "units": 1,
    "max": 3,
-   "hero": "https://uloresidency.netlify.app/images/ulo-people.jpg",
+   "hero": "https://uloishome.netlify.app/images/ulo-people.jpg",
    "desc": "The same generous one-bedroom layout, now with a terrace that opens onto the pool. Morning coffee tastes different with water in view.",
    "tags": [
     "king bed",
@@ -226,9 +226,9 @@
     "pool_view"
    ],
    "gallery": [
-    "https://uloresidency.netlify.app/images/1bed-poolview.jpg",
-    "https://uloresidency.netlify.app/images/Pool-view.JPG",
-    "https://uloresidency.netlify.app/images/Pool.jpg"
+    "https://uloishome.netlify.app/images/1bed-poolview.jpg",
+    "https://uloishome.netlify.app/images/Pool-view.JPG",
+    "https://uloishome.netlify.app/images/Pool.jpg"
    ],
    "slug": "one-bedroom-pool-view",
    "from": false
@@ -240,7 +240,7 @@
    "price": 300000,
    "units": 2,
    "max": 6,
-   "hero": "https://uloresidency.netlify.app/images/ulo-people_3.jpg",
+   "hero": "https://uloishome.netlify.app/images/ulo-people_3.jpg",
    "desc": "Two king bedrooms, two bathrooms and a living area that fits everyone. Full kitchen, washer/dryer and garden views make this the one for families or small groups.",
    "tags": [
     "2 king beds",
@@ -260,36 +260,36 @@
     "twobedroom"
    ],
    "gallery": [
-    "https://uloresidency.netlify.app/images/2bed.jpg",
-    "https://uloresidency.netlify.app/images/King-bed.jpg",
-    "https://uloresidency.netlify.app/images/Bathroom2.JPG"
+    "https://uloishome.netlify.app/images/2bed.jpg",
+    "https://uloishome.netlify.app/images/King-bed.jpg",
+    "https://uloishome.netlify.app/images/Bathroom2.JPG"
    ],
    "slug": "two-bedroom-apartment",
    "from": false
   }
  ],
  "gallery": [
-  "https://uloresidency.netlify.app/images/King-bed.jpg",
-  "https://uloresidency.netlify.app/images/King-bed2.jpg",
-  "https://uloresidency.netlify.app/images/Bathroom.JPG",
-  "https://uloresidency.netlify.app/images/Super-comfort-zone.jpg",
-  "https://uloresidency.netlify.app/images/Bathroom2.JPG",
-  "https://uloresidency.netlify.app/images/ulo-accents_2.jpg",
-  "https://uloresidency.netlify.app/images/ulo-accents_3.jpg",
-  "https://uloresidency.netlify.app/images/1bed-balcony.jpg",
-  "https://uloresidency.netlify.app/images/1bed-hideout.jpg",
-  "https://uloresidency.netlify.app/images/1bed-poolview.jpg",
-  "https://uloresidency.netlify.app/images/Pool-view.JPG",
-  "https://uloresidency.netlify.app/images/Pool.jpg",
-  "https://uloresidency.netlify.app/images/2bed.jpg",
-  "https://uloresidency.netlify.app/images/ulo-accents.jpg",
-  "https://uloresidency.netlify.app/images/ulo-accents-nsibidi.jpg",
-  "https://uloresidency.netlify.app/images/ulo-people.jpg",
-  "https://uloresidency.netlify.app/images/ulo-people_2.jpg",
-  "https://uloresidency.netlify.app/images/ulo-people_3.jpg",
-  "https://uloresidency.netlify.app/images/ulo-people_4.jpg",
-  "https://uloresidency.netlify.app/images/ulo-people_5.jpg",
-  "https://uloresidency.netlify.app/images/ulo-people_7.jpg",
-  "https://uloresidency.netlify.app/images/connect.jpg"
+  "https://uloishome.netlify.app/images/King-bed.jpg",
+  "https://uloishome.netlify.app/images/King-bed2.jpg",
+  "https://uloishome.netlify.app/images/Bathroom.JPG",
+  "https://uloishome.netlify.app/images/Super-comfort-zone.jpg",
+  "https://uloishome.netlify.app/images/Bathroom2.JPG",
+  "https://uloishome.netlify.app/images/ulo-accents_2.jpg",
+  "https://uloishome.netlify.app/images/ulo-accents_3.jpg",
+  "https://uloishome.netlify.app/images/1bed-balcony.jpg",
+  "https://uloishome.netlify.app/images/1bed-hideout.jpg",
+  "https://uloishome.netlify.app/images/1bed-poolview.jpg",
+  "https://uloishome.netlify.app/images/Pool-view.JPG",
+  "https://uloishome.netlify.app/images/Pool.jpg",
+  "https://uloishome.netlify.app/images/2bed.jpg",
+  "https://uloishome.netlify.app/images/ulo-accents.jpg",
+  "https://uloishome.netlify.app/images/ulo-accents-nsibidi.jpg",
+  "https://uloishome.netlify.app/images/ulo-people.jpg",
+  "https://uloishome.netlify.app/images/ulo-people_2.jpg",
+  "https://uloishome.netlify.app/images/ulo-people_3.jpg",
+  "https://uloishome.netlify.app/images/ulo-people_4.jpg",
+  "https://uloishome.netlify.app/images/ulo-people_5.jpg",
+  "https://uloishome.netlify.app/images/ulo-people_7.jpg",
+  "https://uloishome.netlify.app/images/connect.jpg"
  ]
 }
