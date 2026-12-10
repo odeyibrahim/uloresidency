@@ -39,9 +39,9 @@ body.locked{overflow:hidden}img{display:block;max-width:100%}a{color:inherit}but
 .menu .lbl{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);margin:18px 0 4px}.menu a.big{font:italic 400 clamp(1.9rem,7vw,3rem)/1.25 var(--serif);text-decoration:none}
 .menu a.sm{font-size:17px;text-decoration:none;padding:13px 0;border-bottom:1px solid var(--border)}.menu .row{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
 .menu-top{position:absolute;top:0;left:0;right:0;height:var(--hh);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
-.hero,.room{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1c1a18}
+.hero{position:relative;min-height:88svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#1c1a18}
 .hero-bg,.room-bg{position:absolute;left:0;right:0;top:-10%;bottom:-10%;background-size:cover;background-position:center;will-change:transform}
-.hero::after,.room::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,16,.88),rgba(20,18,16,.3) 60%,rgba(20,18,16,.25));z-index:1}
+.hero::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(20,18,16,.88),rgba(20,18,16,.3) 60%,rgba(20,18,16,.25));z-index:1}
 .hero-in{position:relative;z-index:2;padding:0 var(--pad) calc(var(--bar) + 42px);max-width:1200px;width:100%}
 .orn{font:italic 14px 'Playfair Display',serif;letter-spacing:.3em;color:var(--gold);margin-bottom:14px}
 .hero h1{font:italic 400 clamp(4rem,17vw,11rem)/.95 var(--serif);letter-spacing:-.02em}
@@ -190,7 +190,7 @@ body.dark .ck{--err:#ff8a80}
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <header class="hdr" id="hdr">
 <a class="logo" href="#top" aria-label="Ulõ Residency home"><img src="{{LOGO}}" alt="Ulõ Residency"/></a>
-<nav class="nav" aria-label="Main"><a href="#story">About</a><a href="#rooms">Rooms</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+<nav class="nav" aria-label="Main"><a href="#rooms">Rooms</a><a href="#story">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
 <div class="hr"><button class="ibtn" id="dark" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg></button><button class="btn btn-gold" data-book>Book now</button><button class="ibtn burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button></div>
 </header>
 <nav class="pills" id="pills" aria-label="Jump to a room">{{PILLS}}</nav>
@@ -204,16 +204,14 @@ body.dark .ck{--err:#ff8a80}
 <section class="hero" id="top" aria-label="Welcome"><div class="hero-bg" id="heroBg"><img src="{{HERO_IMAGE}}" alt="Ulõ Residency, a boutique hotel in Lekki Phase 1, Lagos" fetchpriority="high" decoding="async"/></div>
 <div class="hero-in"><div class="orn" data-hero>✧ ✧ ✧</div><h1 id="h1">Ulõ<small>means home</small></h1>
 <p class="lead" data-hero>{{HERO_LEAD}}</p>
-<div class="cta" data-hero><button class="btn btn-gold" data-book>Check availability</button><a class="btn btn-line" href="#rooms">See the rooms</a></div></div></section>
+<div class="cta" data-hero><button class="btn btn-gold" data-book>Check availability</button><a class="btn btn-line" href="#rooms">See the rooms</a></div><p class="glance" data-hero>Rooms from {{FROM}} a night. Check-in {{CHECKIN}}, check-out {{CHECKOUT}}.</p></div></section>
 <div id="promo"></div>
+<section class="sec" id="rooms" aria-labelledby="roomsH"><div class="wrap"><header class="head"><h2 class="t" id="roomsH">{{ROOMS_HEADING}}</h2><p>Choose a room, pick your dates and see the live price.</p></header><div class="bento">{{ROOM_SECTIONS}}</div></div></section>
 <section class="sec" id="story" aria-labelledby="storyH"><div class="wrap story"><div>
-<div class="kick" data-r>the vibe</div><h2 class="t" id="storyH" data-r>{{STORY_HEADING}}</h2>
-{{STORY}}{{FAC}}</div>
-<div class="facts" data-r><div><b>{{ROOMS_TOTAL}}</b><span>Rooms</span></div><div><b>{{ROOM_TYPES}}</b><span>Room types</span></div><div><b>24/7</b><span>Service</span></div><div><b>1</b><span>Pool</span></div></div></div></section>
-<section class="sec" id="rooms" aria-labelledby="roomsH" style="padding-top:0"><div class="wrap"><div class="kick" data-r>the rooms</div><h2 class="t" id="roomsH" data-r>{{ROOMS_HEADING}}</h2><div class="idx">{{IDX}}</div></div></section>
-{{ROOM_SECTIONS}}
-
-<section class="sec gal" id="gallery" aria-labelledby="galH"><div class="wrap"><div class="kick" data-r>a peek inside</div><h2 class="t" id="galH" data-r>The moments</h2><div class="grid" id="grid">{{GALLERY}}</div><p style="margin-top:22px;text-align:center;color:var(--soft)">More on <a href="{{INSTAGRAM}}" target="_blank" rel="noopener" style="color:var(--gold-d);display:inline-block;padding:12px 0">Instagram</a></p></div></section>
+<h2 class="t" id="storyH" data-r>{{STORY_HEADING}}</h2>
+{{STORY}}</div><div class="side">
+<div class="facts" data-r><div><b>{{ROOMS_TOTAL}}</b><span>Rooms</span></div><div><b>{{ROOM_TYPES}}</b><span>Room types</span></div><div><b>24/7</b><span>Service</span></div><div><b>1</b><span>Pool</span></div></div>{{FAC}}</div></div></section>
+<section class="sec gal" id="gallery" aria-labelledby="galH"><div class="wrap"><h2 class="t" id="galH" data-r>The moments</h2><div class="grid" id="grid">{{GALLERY}}</div><div class="more"><button type="button" class="btn btn-dark" id="allPh">Show all photos</button></div><p style="margin-top:22px;text-align:center;color:var(--soft)">More on <a href="{{INSTAGRAM}}" target="_blank" rel="noopener" style="color:var(--gold-d);display:inline-block;padding:12px 0">Instagram</a></p></div></section>
 </main>
 <footer class="foot" id="contact"><div class="wrap">
 <div><h3>Ulõ Residency</h3><p>{{FOOTER_BLURB}}</p><div style="margin-top:16px"><button class="btn btn-gold" data-book>Check availability</button></div></div>
@@ -268,7 +266,7 @@ var lenis=null,hasGSAP=!!(window.gsap&&window.ScrollTrigger);if(hasGSAP)gsap.reg
 if(window.Lenis&&!reduce){lenis=new Lenis({duration:1.15,smoothWheel:true});
  if(hasGSAP){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(function(t){lenis.raf(t*1000)});gsap.ticker.lagSmoothing(0)}else{(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(0)}}
 function lock(on){if(on&&body.classList.contains('book')&&!menuOpen&&!document.querySelector('#ck,.lb.open'))return;body.classList.toggle('locked',on);if(lenis){on?lenis.stop():lenis.start()}}
-function goTo(el){if(typeof el==='string')el=$(el);if(!el)return;var off=(el.classList.contains('room')||el.id==='top')?0:-(parseInt(getComputedStyle(html).getPropertyValue('--hh'))||64);
+function goTo(el){if(typeof el==='string')el=$(el);if(!el)return;var off=(el.id==='top')?0:-(parseInt(getComputedStyle(html).getPropertyValue('--hh'))||64);
  if(lenis)lenis.scrollTo(el,{offset:off,duration:1.4});else window.scrollTo({top:el.getBoundingClientRect().top+pageYOffset+off,behavior:reduce?'auto':'smooth'})}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var el=$(id);if(!el)return;
  e.preventDefault();if(body.classList.contains('book')&&el.id!=='main'&&el.closest('#main')){location.href='/'+id;return}var was=menuOpen;closeMenu(true);setTimeout(function(){goTo(el)},was?30:0)});
@@ -324,6 +322,7 @@ function paintBadges(){ROOMS.forEach(function(r){var el=document.getElementById(
  var open=0,i;for(i=0;i<30;i++)if(left(r.id,iso(addDays(new Date(),i)))>0)open++;
  el.className='avail'+(open===0?' none':open<10?' low':'');el.innerHTML='<i></i>'+(open===0?'Fully booked for the next 30 nights':open<10?'Only '+open+' open nights in the next 30':'Open nights available now')})}
 loadAV();
+$('#allPh').addEventListener('click',function(){$('#grid').classList.add('all');this.parentNode.hidden=true});
 fetch('/api/promos').then(function(r){return r.json()}).then(function(j){var p=(j.promos||[])[0];if(!p)return;var a=document.createElement('a');a.className='promo';a.href='/offers/'+encodeURIComponent(p.slug);a.textContent=p.banner_text||p.title;$('#promo').appendChild(a)}).catch(function(){});
 
 var sheet=$('#sheet'),S={room:ROOMS[0].id,start:null,end:null,month:null},shF=null,sel=$('#roomSel'),guests=$('#guests');
@@ -455,10 +454,6 @@ function initMotion(){if(!hasGSAP||reduce)return;var h1=$('#h1'),small=$('small'
  gsap.timeline({delay:.35,defaults:{ease:'power4.out'},onComplete:function(){w.style.overflow='visible'}}).from('#h1 .wi',{yPercent:115,duration:1.3}).from(small,{opacity:0,y:20,duration:.9},'-=.8').from('[data-hero]',{opacity:0,y:30,duration:.9,stagger:.12},'-=.7');
  gsap.to('#heroBg',{yPercent:12,ease:'none',scrollTrigger:{trigger:'#top',start:'top top',end:'bottom top',scrub:true}});
  $$('[data-r]').forEach(function(el){gsap.from(el,{opacity:0,y:40,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%',once:true}})});
- $$('.room').forEach(function(s){gsap.fromTo($('.room-bg',s),{yPercent:-7},{yPercent:7,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.from($('.card',s).children,{opacity:0,y:36,duration:.9,stagger:.07,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 55%',once:true}});
-  gsap.from($('.room-num',s),{opacity:0,x:60,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 60%',once:true}})});
- ScrollTrigger.batch('#grid button',{start:'top 92%',once:true,onEnter:function(b){gsap.from(b,{opacity:0,y:30,duration:.8,stagger:.08,ease:'power3.out'})}});
  addEventListener('load',function(){ScrollTrigger.refresh()})}
 var started=false;function start(){if(started)return;started=true;var p=$('#pre');p.classList.add('hide');setTimeout(function(){p.style.display='none'},700);initMotion();var h=location.hash;if(h.indexOf('#book')===0){if(!body.classList.contains('book')){location.replace('/book/'+h);return}openSheet(roomById(h.slice(6)).id);try{history.replaceState(null,'',location.pathname)}catch(e){}}else if(h&&h.length>1&&$(h))setTimeout(function(){goTo($(h))},300)}
 if(document.readyState==='complete')setTimeout(start,400);else addEventListener('load',function(){setTimeout(start,500)});setTimeout(start,3500);
