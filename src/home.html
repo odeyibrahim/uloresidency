@@ -221,7 +221,6 @@ body.dark .ck{--err:#ff8a80}
 <div><h4>Talk to us</h4><a href="tel:{{PHONE}}">{{PHONE_TEXT}}</a><a href="https://wa.me/{{WA}}?text=Hello%20Ul%C3%B5" target="_blank" rel="noopener">WhatsApp</a><a href="{{INSTAGRAM}}" target="_blank" rel="noopener">Instagram</a></div>
 <div class="fine">© <span id="yr"></span> Ulõ Residency. Payments are processed securely by Paystack. <a href="/refund-policy/" style="display:inline;padding:0;min-height:0">Refund policy</a> · <a href="/privacy-policy/" style="display:inline;padding:0;min-height:0">Privacy policy</a></div></div></footer>
 <div class="bar"><button class="btn btn-gold" data-book>Check availability</button>
-<a class="ibtn" href="https://wa.me/{{WA}}?text=Hello%20Ul%C3%B5" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 01-12.6 7.4L3 20l1.2-5.2A8.5 8.5 0 1121 11.5z"/></svg></a>
 <a class="ibtn" href="tel:{{PHONE}}" aria-label="Call"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></a></div>
 <div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-bg" data-close></div>
 <div class="panel" role="dialog" aria-modal="true" aria-labelledby="shT" data-lenis-prevent><button class="ibtn px" data-close aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -233,7 +232,7 @@ body.dark .ck{--err:#ff8a80}
 <div class="foot-s"><button class="btn btn-gold" id="go">Find rooms and prices</button><button class="btn btn-dark" id="wa">Book on WhatsApp instead</button><p class="fine2">You see the live price first, then pay securely with Paystack to confirm.</p></div></div></div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo gallery" aria-hidden="true"><div class="lb-top"><span id="lbT"></span><button class="ibtn" data-lbclose aria-label="Close gallery"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="lb-track" id="lbTrack"></div><button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button><button class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><div class="lb-cnt" id="lbCnt"></div></div>
-<a class="wafab" href="https://wa.me/{{WA}}" target="_blank" rel="noopener">WhatsApp us</a>
+<a class="wafab" href="https://wa.me/{{WA}}?text=Hello%20Ul%C3%B5" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 10.5h.01M12 10.5h.01M16 10.5h.01"/></svg></a>
 <div class="toast" id="toast" role="status"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -272,7 +271,7 @@ function lock(on){if(on&&body.classList.contains('book')&&!menuOpen&&!document.q
 function goTo(el){if(typeof el==='string')el=$(el);if(!el)return;var off=(el.classList.contains('room')||el.id==='top')?0:-(parseInt(getComputedStyle(html).getPropertyValue('--hh'))||64);
  if(lenis)lenis.scrollTo(el,{offset:off,duration:1.4});else window.scrollTo({top:el.getBoundingClientRect().top+pageYOffset+off,behavior:reduce?'auto':'smooth'})}
 document.addEventListener('click',function(e){var a=e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href');if(id.length<2)return;var el=$(id);if(!el)return;
- e.preventDefault();var was=menuOpen;closeMenu(true);setTimeout(function(){goTo(el)},was?30:0)});
+ e.preventDefault();if(body.classList.contains('book')&&el.id!=='main'&&el.closest('#main')){location.href='/'+id;return}var was=menuOpen;closeMenu(true);setTimeout(function(){goTo(el)},was?30:0)});
 
 var hdr=$('#hdr'),pills=$('#pills'),prog=$('#prog'),lastY=0,menuOpen=false;
 function onScroll(){var y=pageYOffset||0,max=Math.max(1,html.scrollHeight-innerHeight);prog.style.transform='scaleX('+Math.min(1,y/max)+')';hdr.classList.toggle('solid',y>40);
@@ -365,7 +364,9 @@ sel.addEventListener('change',function(){S.room=sel.value;if(S.start&&S.end&&!ra
 function openSheet(id){shF=document.activeElement;S.room=id||currentRoom||ROOMS[0].id;sel.value=S.room;fillGuests();var d=S.start?parse(S.start):new Date();S.month=new Date(d.getFullYear(),d.getMonth(),1);
  renderCal();renderSum();sheet.classList.add('open');sheet.setAttribute('aria-hidden','false');lock(true);if(Date.now()-avAt>3e5)loadAV(function(){renderCal()});setTimeout(function(){sel.focus()},60)}
 function closeSheet(){sheet.classList.remove('open');sheet.setAttribute('aria-hidden','true');lock(false);if(shF&&shF.focus)shF.focus()}
-$$('[data-book]').forEach(function(b){b.addEventListener('click',function(){closeMenu(true);openSheet(b.dataset.book||null)})});$$('[data-close]',sheet).forEach(function(b){b.addEventListener('click',closeSheet)});
+$$('[data-book]').forEach(function(b){b.addEventListener('click',function(){var id=b.dataset.book||'';closeMenu(true);
+ if(body.classList.contains('book')){openSheet(id||S.room);window.scrollTo({top:0,behavior:'smooth'});return}
+ location.href='/book/#book-'+(id||currentRoom)})});$$('[data-close]',sheet).forEach(function(b){b.addEventListener('click',closeSheet)});
 
 function ready(){if(S.start&&S.end)return true;toast('Pick your arrival and departure dates');return false}
 function payload(){var r=roomById(S.room),n=diff(S.start,S.end),q={};location.search.replace(/^\?/,'').split('&').forEach(function(kv){var a=kv.split('=');if(/^utm_/.test(a[0]))q[a[0]]=decodeURIComponent(a[1]||'')});
@@ -459,7 +460,7 @@ function initMotion(){if(!hasGSAP||reduce)return;var h1=$('#h1'),small=$('small'
   gsap.from($('.room-num',s),{opacity:0,x:60,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:s,start:'top 60%',once:true}})});
  ScrollTrigger.batch('#grid button',{start:'top 92%',once:true,onEnter:function(b){gsap.from(b,{opacity:0,y:30,duration:.8,stagger:.08,ease:'power3.out'})}});
  addEventListener('load',function(){ScrollTrigger.refresh()})}
-var started=false;function start(){if(started)return;started=true;var p=$('#pre');p.classList.add('hide');setTimeout(function(){p.style.display='none'},700);initMotion();var h=location.hash;if(h.indexOf('#book')===0){openSheet(roomById(h.slice(6)).id);try{history.replaceState(null,'',location.pathname)}catch(e){}}else if(h&&h.length>1&&$(h))setTimeout(function(){goTo($(h))},300)}
+var started=false;function start(){if(started)return;started=true;var p=$('#pre');p.classList.add('hide');setTimeout(function(){p.style.display='none'},700);initMotion();var h=location.hash;if(h.indexOf('#book')===0){if(!body.classList.contains('book')){location.replace('/book/'+h);return}openSheet(roomById(h.slice(6)).id);try{history.replaceState(null,'',location.pathname)}catch(e){}}else if(h&&h.length>1&&$(h))setTimeout(function(){goTo($(h))},300)}
 if(document.readyState==='complete')setTimeout(start,400);else addEventListener('load',function(){setTimeout(start,500)});setTimeout(start,3500);
 })();
 </script>
