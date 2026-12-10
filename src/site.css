@@ -12,48 +12,9 @@ body.book .sheet{position:static;visibility:visible;opacity:1;padding:calc(var(-
 body.book .panel{position:static;transform:none;max-height:none;width:min(960px,100%);margin:auto}
 body.book{display:flex;flex-direction:column}body.book .sheet{order:1}body.book .foot{order:2}
 .foot a.btn{display:inline-flex;color:var(--ink);padding:0 24px}
-
-/* ===== layout and type refinement ===== */
-.pills{display:none}
-#main .sec{padding-block:clamp(3.5rem,7vw,6rem)}
-h2.t{font-size:clamp(2rem,4.5vw,3.1rem);margin-bottom:10px;text-wrap:balance}
-.head{margin-bottom:28px}.head p{color:var(--soft)}
-.glance{margin-top:20px;font-size:14px;color:rgba(255,255,255,.8)}
-.bento{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
-.room{display:flex;flex-direction:column;min-width:0;background:var(--bg2);border:1px solid var(--border);border-radius:14px;overflow:hidden;scroll-margin-top:calc(var(--hh) + 12px)}
-.rm-ph{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;padding:0}
-.rm-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.rm-ph:hover img{transform:scale(1.04)}
-.rm-ph span{position:absolute;right:10px;bottom:10px;padding:4px 12px;border-radius:20px;background:rgba(20,18,16,.65);color:#fff;font-size:12px}
-.rm-b{flex:1;display:flex;flex-direction:column;gap:8px;padding:20px}
-.room .badge{color:var(--gold-d);margin:0;text-transform:none;letter-spacing:.04em}
-.room h3{font:400 1.65rem/1.15 var(--serif)}
-.rm-pr{color:var(--soft);font-size:14px}.rm-pr b{color:var(--text);font:500 1.25rem var(--ui)}
-.rm-f{display:flex;flex-wrap:wrap;gap:6px;list-style:none}.rm-f li{font-size:12.5px;padding:3px 10px;border:1px solid var(--border);border-radius:20px;color:var(--soft)}
-.rm-d{font-size:14.5px;color:var(--soft);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
-.room .avail{margin:0}
-.rm-a{margin-top:auto;padding-top:10px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.rm-a .btn{flex:1 1 190px}.rm-a a{font-size:14px;padding:10px 0;text-underline-offset:4px}
-@media(min-width:960px){
-.bento{grid-template-columns:repeat(12,minmax(0,1fr))}
-.bento .room{grid-column:span 4}.bento .room:nth-child(1){grid-column:span 7}.bento .room:nth-child(2){grid-column:span 5}
-.room:nth-child(-n+2) .rm-ph{aspect-ratio:auto;height:360px}
-.bento .room:nth-child(6){grid-column:1/-1;flex-direction:row}.room:nth-child(6) .rm-ph{flex:0 0 58%;aspect-ratio:16/10}.room:nth-child(6) .rm-b{justify-content:center}.room:nth-child(6) .rm-a{margin-top:0}}
-.story{align-items:start}.story p{font-size:16px;line-height:1.75}.side{display:grid;gap:12px}
-.facts{border-radius:14px;overflow:hidden}.side .fac{margin:0}
-#grid{columns:auto;display:grid;grid-template-columns:repeat(2,1fr);grid-auto-rows:150px;grid-auto-flow:dense;gap:10px;margin-top:22px}
-#grid button{margin:0;border-radius:10px;height:100%}#grid img{height:100%;object-fit:cover}
-#grid button:nth-child(1){grid-area:span 2/span 2}#grid:not(.all) button:nth-child(n+8){display:none}
-@media(min-width:760px){#grid{grid-template-columns:repeat(5,1fr);grid-auto-rows:190px}#grid:not(.all) button:nth-child(8){display:block}#grid:not(.all) button:nth-child(n+9){display:none}}
-.more{text-align:center;margin-top:20px}
-
-/* ===== book page: centred ===== */
-body.book{--bar:0px;min-height:100dvh}
-body.book .bar{display:none}
-body.book .sheet{width:100%;padding:calc(var(--hh) + 20px) 12px 96px}
-body.book .sheet .panel{position:static;transform:none;width:100%;max-width:960px;max-height:none;overflow:visible;margin:0 auto;border:1px solid var(--border);border-radius:12px}
-body.book .pl,body.book .pr{min-width:0}body.book .pl h2{text-align:center}
-body.book .foot-s{position:static}
-@media(min-width:860px){body.book .pg{grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr)}}
-
-/* ===== WhatsApp floating button ===== */
+body.book{--bar:0px}body.book .bar{display:none}
+body.book .sheet{width:100%;padding-left:12px;padding-right:12px}
+body.book .sheet .panel{position:static;transform:none;width:100%;max-width:960px;max-height:none;overflow:visible;margin:0 auto}
+body.book .pl,body.book .pr{min-width:0}body.book .foot-s{position:static}
 .wafab{display:flex;align-items:center;justify-content:center;position:fixed;z-index:1850;right:16px;bottom:calc(var(--bar) + 16px);width:56px;height:56px;min-height:0;padding:0;border:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.28)}
 .wafab svg{width:29px;height:29px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
