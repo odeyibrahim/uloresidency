@@ -12,3 +12,48 @@ body.book .sheet{position:static;visibility:visible;opacity:1;padding:calc(var(-
 body.book .panel{position:static;transform:none;max-height:none;width:min(960px,100%);margin:auto}
 body.book{display:flex;flex-direction:column}body.book .sheet{order:1}body.book .foot{order:2}
 .foot a.btn{display:inline-flex;color:var(--ink);padding:0 24px}
+
+/* ===== iOS-style layer (keep last) ===== */
+:root{--bg:#f2f2f7;--bg2:#fff;--border:rgba(60,60,67,.16);--soft:#636366;--sans:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;--ui:var(--sans)}
+body.dark{--bg:#000;--bg2:#1c1c1e;--border:rgba(120,120,128,.36);--soft:#aeaeb2}
+body{font-weight:400;-webkit-tap-highlight-color:transparent}
+.btn,main.doc .btn,.ck .btn{border-radius:14px;min-height:50px;font:600 16px var(--ui);letter-spacing:0;text-transform:none}
+.btn:active,.ibtn:active,.d:active:not([disabled]){transform:scale(.96)}
+.btn-dark,main.doc .btn.o{background:rgba(120,120,128,.14);border-color:transparent}
+.hdr.solid,.bar,body.book .hdr{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px)}
+.nav a{font-size:15px;letter-spacing:0;text-transform:none}
+.pills a{border-radius:22px}
+h2.t,.card h2,.pl h2,.ck h2,.ck h3,main.doc h1,main.doc h2{font-family:var(--sans);font-style:normal;font-weight:700;letter-spacing:-.022em}
+.kick,.badge,.price,.lab,.tags li{font-family:var(--sans);font-style:normal;letter-spacing:0;text-transform:none}
+.card{border-left:0;border-radius:24px;background:rgba(28,28,30,.6);backdrop-filter:saturate(180%) blur(24px)}
+.tags li,.idx a,.grid button,.facts,main.doc .hero,main.doc .grid img,main.doc .cards a,main.doc .card{border-radius:14px}
+.facts,.grid button{overflow:hidden}
+.ck-card,.wa{border:0;border-radius:18px}
+.ck-f input:not([type=radio]),.ck-f textarea{border-radius:12px;border-color:transparent;background:rgba(120,120,128,.12)}
+.ck-f input[aria-invalid=true]{border-color:var(--err)}
+select{border:0;border-radius:12px;background-color:rgba(120,120,128,.12)}
+.panel{border-radius:28px 28px 0 0}
+.cal{background:var(--bg2);border-radius:18px;padding:12px 8px}
+.cal-nav .ibtn{border:0;border-radius:50%;color:var(--gold-d)}
+.mn{font-weight:600;font-size:17px}
+.d{border-radius:50%;font-size:17px}.d.inr{border-radius:10px}
+.sum{background:var(--bg2);border-radius:18px;padding:4px 16px}
+.sum .tot{border-top:1px solid var(--border)}.sum .tot b{font:700 1.5rem var(--sans)}
+.foot-s{background:inherit}
+.toast{backdrop-filter:blur(20px)}
+
+/* ===== book page: centred, no modal behaviour ===== */
+body.book{--bar:0px;min-height:100dvh}
+body.book .bar{display:none}
+body.book .sheet{width:100%;padding:calc(var(--hh) + env(safe-area-inset-top,0px) + 16px) 12px 96px}
+body.book .sheet .panel{position:static;transform:none;width:100%;max-width:920px;max-height:none;overflow:visible;margin:0 auto;border-radius:28px;background:var(--bg)}
+body.book .pl,body.book .pr{min-width:0;padding:20px 16px;border:0;background:transparent}
+body.book .pl h2{text-align:center;font-size:2rem}
+body.book .foot-s{position:static}
+@media(min-width:860px){body.book .pg{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:start}}
+
+/* ===== WhatsApp floating button ===== */
+.wafab,.wafab:hover{display:flex;align-items:center;justify-content:center;position:fixed;z-index:1850;right:16px;bottom:calc(var(--bar) + 16px + env(safe-area-inset-bottom,0px) * 0);width:58px;height:58px;min-height:0;padding:0;border:0;border-radius:50%;background:#25d366;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.28)}
+.wafab svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wafab:active{transform:scale(.94)}
+body.book .wafab{bottom:calc(16px + env(safe-area-inset-bottom,0px))}
