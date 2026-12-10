@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your Ulõ request</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="/site.css"><style>main{max-width:520px}.card{border:1px solid var(--border);padding:18px;margin:18px 0}dl{display:grid;grid-template-columns:auto 1fr;gap:8px 14px}dd{text-align:right}dt{color:var(--soft)}#act .btn{display:flex;margin-top:14px}</style></head><body><header class="hdr"><a class="brand" href="/">Ulõ Residency</a><a class="btn" href="/book/">Book now</a></header><main>
+<h1 id="h">Checking your request…</h1><p class="soft" id="sub"></p>
+<div class="card" id="card" hidden><dl id="dl"></dl><div id="act"></div></div>
+<p class="soft">Questions? WhatsApp or call +234 911 910 9461.</p></main>
+<script>
+(function(){
+ var q=new URLSearchParams(location.search),ref=q.get('ref')||'',t=q.get('t')||'',returning=q.has('trxref')||q.has('reference');
+ var h=document.getElementById('h'),sub=document.getElementById('sub'),card=document.getElementById('card'),dl=document.getElementById('dl'),act=document.getElementById('act'),tries=0;
+ function naira(k){return '₦'+Math.round(k/100).toLocaleString('en-NG')}
+ function row(a,b){var x=document.createElement('dt'),y=document.createElement('dd');x.textContent=a;y.textContent=b;dl.appendChild(x);dl.appendChild(y)}
+ var TEXT={requested:['We are checking your dates','We will email you a payment link as soon as the room is held. This usually takes under an hour, 8am to 9pm.'],
+  approved:['Pay to confirm your stay','Use the button below before the time shown.'],
+  paid:['Your stay is confirmed','Thank you. A receipt is in your email.'],
+  declined:['We could not confirm these dates','Message us on WhatsApp and we will suggest alternatives.'],
+  expired:['This request has expired','Message us on WhatsApp and we will reopen it for you.'],
+  needs_review:['We received your payment','Our team is checking one detail and will message you shortly. You do not need to pay again.'],
+  refund_due:['Your refund is being arranged','Your booking was cancelled and your refund is being processed. You will be told when it is sent.'],
+  cancelled:['This booking was cancelled','No refund applies under our refund policy. Message us on WhatsApp if you have questions.'],
+  refunded:['Your refund has been sent','Refunds usually reach your account within 5 to 10 business days.']};
+ function show(d){
+  var s=d.status,pending=returning&&s==='approved';
+  var m=pending?['Confirming your payment…','This takes a few seconds. Please keep this page open.']:(TEXT[s]||['Your request','']);
+  h.textContent=m[0];sub.textContent=m[1];card.hidden=false;dl.textContent='';act.textContent='';
+  row('Reference',d.ref);row('Room',d.room);row('Check-in',d.checkin);row('Check-out',d.checkout);row('Nights',String(d.nights));row('Amount',naira(d.amount_kobo));
+  if(s==='approved'&&d.pay_url&&!pending){var a=document.createElement('a');a.className='btn';a.href=d.pay_url;a.textContent='Pay '+naira(d.amount_kobo)+' securely';act.appendChild(a)}
+  return pending}
+ function load(){fetch('/api/booking-status?ref='+encodeURIComponent(ref)+'&t='+encodeURIComponent(t),{cache:'no-store'})
+  .then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){if(show(d)&&++tries<30)setTimeout(load,4000)})
+  .catch(function(){h.textContent='We could not find that request';sub.textContent='Check the link in your email, or message us on WhatsApp.'})}
+ if(!ref||!t){h.textContent='We could not find that request';sub.textContent='Check the link in your email, or message us on WhatsApp.'}else load();
+})();
+</script><a class="wafab" href="https://wa.me/2349119109461">WhatsApp us</a><script src="/site.js"></script></body></html>
