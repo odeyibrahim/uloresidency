@@ -76,13 +76,14 @@ function head({ title, desc, path: p, img = S.ogImage, extra = [] }) {
 const crumbs = items => ld({ '@type': 'BreadcrumbList', itemListElement: items.map(([name, p], i) => ({ '@type': 'ListItem', position: i + 1, name, item: url(p) })) });
 
 // ---------- home ----------
-const roomSection = r => `<article class="room" id="${r.id}" data-room="${r.id}"><button type="button" class="rm-ph" data-photos="${r.id}" aria-label="See photos of ${esc(r.name)}"><img src="${esc(r.hero)}" alt="${esc(r.name)} at ${esc(S.name)}" loading="lazy" decoding="async"/><span>${r.gallery.length} photos</span></button>
-<div class="rm-b"><div class="badge">${esc(r.badge)}</div><h3>${esc(r.name)}</h3><p class="rm-pr">${r.from ? 'From ' : ''}<b>${money(r.price)}</b> a night</p><ul class="rm-f">${r.meta.map(m => `<li>${esc(m)}</li>`).join('')}</ul><p class="rm-d">${esc(r.desc)}</p><div class="avail" id="av-${r.id}"></div>
-<div class="rm-a"><button class="btn btn-gold" data-book="${r.id}">Check availability</button><a href="/rooms/${r.slug}/">Room details</a></div></div></article>`;
+const roomSection = (r, i) => `<section class="room" id="${r.id}" data-room="${r.id}" aria-label="${esc(r.name)}"><div class="room-bg"><img src="${esc(r.hero)}" alt="${esc(r.name)} at ${esc(S.name)}, ${esc(S.locality)}, Lagos" loading="lazy" decoding="async"/></div><div class="room-num" aria-hidden="true">0${i + 1}</div>
+<div class="card"><div class="badge">${esc(r.badge)}</div><h2>${esc(r.name)}</h2><div class="price">${priceText(r)}</div><p class="desc">${esc(r.desc)}</p>
+<ul class="tags">${r.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul><div class="meta">${r.meta.map(m => `<span>${esc(m)}</span>`).join('')}</div><div class="avail" id="av-${r.id}"></div>
+<div class="acts"><button class="btn btn-gold" data-book="${r.id}">Check availability</button><button class="btn btn-line" data-photos="${r.id}">See photos</button><a class="btn btn-line" href="/rooms/${r.slug}/">Room details</a></div></div></section>`;
 const roomsJson = C.rooms.map(({ id, name, price, units, max, hero, meta, availKeys, gallery }) => ({ id, name, price, units, max, hero, meta, availKeys, gallery }));
 const address = `${S.street}, ${S.locality}, ${S.region}, Nigeria`;
 const fill = {
-  FROM: money(lowest), TITLE: esc(S.title), HEAD_SEO: head({ title: S.title, desc: S.description, path: '/', extra: [ld(hotel())] }), LOGO: esc(S.logo), HERO_IMAGE: esc(S.heroImage),
+  TITLE: esc(S.title), HEAD_SEO: head({ title: S.title, desc: S.description, path: '/', extra: [ld(hotel())] }), LOGO: esc(S.logo), HERO_IMAGE: esc(S.heroImage),
   PILLS: C.rooms.map(r => `<a href="#${r.id}">${esc(r.name)}</a>`).join(''),
   MENU_ROOMS: C.rooms.map(r => `<a class="big" href="#${r.id}">${esc(r.name)}</a>`).join(''),
   IDX: C.rooms.map(r => `<a href="#${r.id}"><i style="background-image:url('${esc(r.hero)}')"></i><span>${esc(r.name)}<small>${priceText(r)}</small></span></a>`).join(''),
