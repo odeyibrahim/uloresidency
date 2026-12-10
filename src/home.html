@@ -6,9 +6,9 @@
 <title>{{TITLE}}</title>
 {{HEAD_SEO}}
 <link rel="preconnect" href="https://fonts.googleapis.com"/><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
 <style>
-:root{--bg:#f8f5ef;--bg2:#fcfaf7;--text:#1c1a18;--soft:#6b6158;--border:#e5dfd8;--gold:#d4a373;--gold-d:#8f6a3a;--ink:#1c1a18;--hh:64px;--bar:0px;--pad:clamp(1rem,4vw,3rem);--ease:cubic-bezier(.22,1,.36,1);--serif:'DM Serif Display',serif;--sans:'Inter',sans-serif;--ui:'DM Sans',sans-serif}
+:root{--bg:#f8f5ef;--bg2:#fcfaf7;--text:#1c1a18;--soft:#6b6158;--border:#e5dfd8;--gold:#d4a373;--gold-d:#8f6a3a;--ink:#1c1a18;--hh:64px;--bar:0px;--pad:clamp(1rem,4vw,3rem);--ease:cubic-bezier(.22,1,.36,1);--serif:'DM Serif Display',serif;--disp:'Cormorant Garamond','DM Serif Display',serif;--sans:'Instrument Sans',system-ui,sans-serif;--ui:'Instrument Sans',system-ui,sans-serif;--mono:'DM Mono',ui-monospace,monospace;--deep:#2a1410;--deep2:#1d0e0b;--cream:#f3e6d3;--r:10px}
 body.dark{--bg:#1c1a18;--bg2:#262320;--text:#f0ede8;--soft:#b0a79c;--border:#3a3630;--gold-d:#d4a373}
 @media(max-width:859px){:root{--hh:56px;--bar:calc(68px + env(safe-area-inset-bottom))}}
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
@@ -182,6 +182,57 @@ body.dark .ck{--err:#ff8a80}
 .ck-ota ol{list-style:none;display:grid;gap:10px;padding:0}
 .ck-ota li{display:grid;gap:2px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px;line-height:1.45}
 .ck-ota li small{color:var(--soft);font-size:12.5px}
+
+/* ===== type system v2: five deliberate roles =====
+   wordmark + numerals: DM Serif Display italic | headings: Cormorant Garamond caps | titles/body: Instrument Sans (tight)
+   labels, prices, meta: DM Mono caps | one deep warm colour (--deep) breaks up the cream */
+body{font:400 16px/1.6 var(--sans);letter-spacing:-.005em}
+#pre{background:var(--deep)}
+.btn{border-radius:999px;gap:.8em;padding:0 26px;font:500 13px var(--ui);letter-spacing:.08em}
+.btn-gold::after{content:'\2192';font-size:1.15em;letter-spacing:0;transition:transform .3s var(--ease)}.btn-gold:hover::after{transform:translateX(4px)}
+.nav a,.menu .lbl,.facts span,.foot h4,.lab,.price,.meta,.pills a{font-family:var(--mono)}
+.nav a{font-size:11.5px;letter-spacing:.14em}.pills a{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
+.hero h1{letter-spacing:-.03em}
+.hero h1 small{font-family:var(--mono);font-weight:400;letter-spacing:.34em}
+.orn{font:400 13px var(--mono);letter-spacing:.4em}
+.kick{font:400 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold-d);display:flex;align-items:center;gap:.7em;margin-bottom:18px}
+.kick::before{content:'';flex:none;width:.34rem;height:.34rem;border-radius:50%;background:currentColor}
+h2.t{font:400 clamp(2.4rem,7vw,5rem)/.98 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:28px}
+.story p{line-height:1.65}
+.facts b{font:400 2.7rem/1 var(--disp)}
+.facts span{font-size:11px;letter-spacing:.14em}
+.deep{background:var(--deep);color:var(--cream)}.deep .kick{color:var(--gold)}
+.idx a{border-radius:var(--r)}.idx a span{font:500 16px/1.25 var(--sans);letter-spacing:-.02em}
+.idx a span small{font:400 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.8;margin-top:3px}
+.card{border:1px solid rgba(255,255,255,.14);border-radius:var(--r)}
+.card h2{font:500 clamp(2rem,5vw,3.2rem)/1 var(--sans);letter-spacing:-.03em;margin-bottom:10px}
+.badge{font:400 12px var(--mono);letter-spacing:.14em}
+.price{font-size:13px;letter-spacing:.06em}
+.tags li{font:400 11px var(--mono);letter-spacing:.08em;border-radius:999px;padding:5px 12px}
+.meta{font-size:12px;letter-spacing:.04em}
+.grid button{border-radius:var(--r)}
+.foot{background:var(--deep2)}.foot h3{font:400 2.4rem/1 var(--disp);text-transform:uppercase}
+.menu a.big{display:flex;align-items:center;gap:.45em;font:400 clamp(2rem,7vw,3.4rem)/1.15 var(--disp);text-transform:uppercase;letter-spacing:-.005em}
+.menu a.big::before{content:'';flex:none;width:.34rem;height:.34rem;border-radius:50%;background:var(--gold)}
+.menu a.big::after{content:'\2192';font:400 .55em var(--sans);opacity:0;transform:translateX(-8px);transition:opacity .3s,transform .3s var(--ease)}.menu a.big:hover::after{opacity:1;transform:none}
+.mfoot{margin-top:auto;padding-top:32px;font:400 12.5px/1.8 var(--mono);letter-spacing:.04em;color:var(--soft)}.mfoot a{display:inline-block;padding:6px 0}
+.pl h2{font:400 2.2rem/1 var(--disp);text-transform:uppercase}
+.ck h3,.ck-h h2{font-family:var(--disp);font-weight:500;text-transform:uppercase;letter-spacing:0}
+.ck-h h2{font-size:clamp(1.9rem,5vw,2.6rem)}
+.ck-steps li{font-family:var(--mono);font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.steps{list-style:none;display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin:4px 0 56px}
+.steps li{border-top:1px solid var(--border);padding-top:16px}.steps b{display:block;font:400 12px var(--mono);letter-spacing:.14em;color:var(--gold-d);margin-bottom:22px}
+.steps h3{font:500 1.35rem/1.2 var(--sans);letter-spacing:-.02em;margin-bottom:6px}.steps p{color:var(--soft);font-size:15px}
+.faq{max-width:46rem}.faq details{border-top:1px solid var(--border)}.faq details:last-child{border-bottom:1px solid var(--border)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:60px;padding:14px 0;font:500 17px/1.3 var(--sans);letter-spacing:-.015em}
+.faq summary::-webkit-details-marker{display:none}.faq summary::after{content:'+';font:300 1.6rem/1 var(--sans);color:var(--gold-d);transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}.faq details p{color:var(--soft);padding:0 2.5rem 20px 0;max-width:38rem}.faq details a{color:var(--gold-d);text-decoration:underline;text-underline-offset:3px}
+.cta-band{position:relative;overflow:hidden;color:#fff;text-align:center;padding:clamp(5rem,14vw,10rem) var(--pad);background:var(--deep)}
+.cta-band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cta-band::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(29,14,11,.5),rgba(29,14,11,.4)),linear-gradient(transparent 35%,rgba(212,163,115,.6))}
+.cta-in{position:relative;z-index:2;max-width:46rem;margin:0 auto}.cta-in .kick{justify-content:center;color:var(--gold)}
+.cta-in h2{font:400 clamp(2.8rem,10vw,6.4rem)/.94 var(--disp);text-transform:uppercase;letter-spacing:-.01em;margin-bottom:18px}
+.cta-in p{font-size:clamp(1rem,2.4vw,1.2rem);color:rgba(255,255,255,.9);margin-bottom:28px}
 </style>
 </head>
 <body>
@@ -199,6 +250,7 @@ body.dark .ck{--err:#ff8a80}
 <a class="big" href="#story">About Ulõ</a><div class="lbl">Rooms</div>{{MENU_ROOMS}}
 <a class="sm" href="#gallery">Gallery</a><a class="sm" href="#contact">Find us and contact</a>
 <div class="row"><button class="btn btn-gold" data-book>Check availability</button><a class="btn btn-dark" href="https://wa.me/{{WA}}?text=Hello%20Ul%C3%B5" target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="mfoot">{{ADDRESS_HTML}}<br><a href="tel:{{PHONE}}">{{PHONE_TEXT}}</a></div>
 </div>
 <main id="main">
 <section class="hero" id="top" aria-label="Welcome"><div class="hero-bg" id="heroBg"><img src="{{HERO_IMAGE}}" alt="Ulõ Residency, a boutique hotel in Lekki Phase 1, Lagos" fetchpriority="high" decoding="async"/></div>
@@ -210,10 +262,20 @@ body.dark .ck{--err:#ff8a80}
 <div class="kick" data-r>the vibe</div><h2 class="t" id="storyH" data-r>{{STORY_HEADING}}</h2>
 {{STORY}}{{FAC}}</div>
 <div class="facts" data-r><div><b>{{ROOMS_TOTAL}}</b><span>Rooms</span></div><div><b>{{ROOM_TYPES}}</b><span>Room types</span></div><div><b>24/7</b><span>Service</span></div><div><b>1</b><span>Pool</span></div></div></div></section>
-<section class="sec" id="rooms" aria-labelledby="roomsH" style="padding-top:0"><div class="wrap"><div class="kick" data-r>the rooms</div><h2 class="t" id="roomsH" data-r>{{ROOMS_HEADING}}</h2><div class="idx">{{IDX}}</div></div></section>
+<section class="sec deep" id="rooms" aria-labelledby="roomsH"><div class="wrap"><div class="kick" data-r>the rooms</div><h2 class="t" id="roomsH" data-r>{{ROOMS_HEADING}}</h2><div class="idx">{{IDX}}</div></div></section>
 {{ROOM_SECTIONS}}
 
 <section class="sec gal" id="gallery" aria-labelledby="galH"><div class="wrap"><div class="kick" data-r>a peek inside</div><h2 class="t" id="galH" data-r>The moments</h2><div class="grid" id="grid">{{GALLERY}}</div><p style="margin-top:22px;text-align:center;color:var(--soft)">More on <a href="{{INSTAGRAM}}" target="_blank" rel="noopener" style="color:var(--gold-d);display:inline-block;padding:12px 0">Instagram</a></p></div></section>
+<section class="sec" id="faq" aria-labelledby="faqH"><div class="wrap"><div class="kick" data-r>before you book</div><h2 class="t" id="faqH" data-r>Good to know</h2>
+<ol class="steps" data-r><li><b>01</b><h3>Pick your dates</h3><p>Choose a room and your arrival and departure dates.</p></li><li><b>02</b><h3>See the live price</h3><p>Rooms and rates come straight from our booking system.</p></li><li><b>03</b><h3>Pay securely</h3><p>Pay with Paystack and your stay is confirmed. A receipt follows by email.</p></li></ol>
+<div class="faq" data-r>
+<details><summary>What are the check-in and check-out times?</summary><p>Check-in is from {{CHECKIN}} and check-out is by {{CHECKOUT}}. For a late arrival or airport pickup, <a href="https://wa.me/{{WA}}" target="_blank" rel="noopener">message us on WhatsApp</a>.</p></details>
+<details><summary>How does payment work?</summary><p>You see the live price first, then pay securely with Paystack. Your stay is confirmed as soon as the payment goes through. If you would rather pay later, ask for a payment link: it lasts 24 hours, and the room is not held until you pay.</p></details>
+<details><summary>Is the price I see the price I pay?</summary><p>Yes. Prices are calculated for your exact dates, and the total shown at checkout is the amount charged.</p></details>
+<details><summary>Can I cancel?</summary><p>Refunds depend on how far ahead of check-in you cancel. Read the full <a href="/refund-policy/">cancellation and refund policy</a>.</p></details>
+<details><summary>Who do I contact if I need help?</summary><p>Call or WhatsApp us on <a href="tel:{{PHONE}}">{{PHONE_TEXT}}</a>.</p></details>
+</div></div></section>
+<section class="cta-band" aria-labelledby="ctaH"><img src="{{HERO_IMAGE}}" alt="" loading="lazy" decoding="async"/><div class="cta-in"><div class="kick">Ulõ means home</div><h2 id="ctaH">Come home to Ulõ</h2><p>Pick your dates, see the live price and book direct.</p><button class="btn btn-gold" data-book>Check availability</button></div></section>
 </main>
 <footer class="foot" id="contact"><div class="wrap">
 <div><h3>Ulõ Residency</h3><p>{{FOOTER_BLURB}}</p><div style="margin-top:16px"><button class="btn btn-gold" data-book>Check availability</button></div></div>
