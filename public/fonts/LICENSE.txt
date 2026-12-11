@@ -1,0 +1,1 @@
+Fonts in this folder are subsets of Inter (Copyright The Inter Project Authors) and Cardo (Copyright David J. Perry), both licensed under the SIL Open Font License 1.1 (https://openfontlicense.org). They may be used, bundled and redistributed on a website.
