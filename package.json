@@ -1,0 +1,20 @@
+{
+  "name": "ulo-booking-backend",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.45.0"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "templates": "node scripts/make-template-doc.mjs",
+    "test": "node --import ./tests/register.mjs --test tests/handlers.test.mjs tests/notify.test.mjs tests/build.test.mjs tests/content.test.mjs tests/checkout.test.mjs"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.33.5"
+  }
+}
